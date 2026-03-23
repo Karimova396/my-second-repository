@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
+        integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI"
+        crossorigin="anonymous"></script>
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <br><br>
+    
+        
+            <nav class="navbar navbar-expand-lg" style="background-color: #e3f2fd;" data-bs-theme="light">
+<div class="container-fluid">
+  <a class="navbar-brand" href="#"><img src="	https://sensorika.academy/templates/academy/images/4.png" alt=""></a>
+  <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarColor03" aria-controls="navbarColor03" aria-expanded="false" aria-label="Toggle navigation">
+    <span class="navbar-toggler-icon"></span>
+  </button>
+  <div class="collapse navbar-collapse" id="navbarColor03">
+    <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+      <li class="nav-item">
+        <a class="nav-link" href="#">Bosh sahifa></a>
+      </li>
+      <li class="nav-item">
+        <a class="nav-link" href="#">kurslar></a>
+      </li>
+      <li class="nav-item">
+        <a class="nav-link" href="#">Neyrotarmoqlar></a>
+      </li>
+      <li class="nav-item">
+        <a class="nav-link" href="">Kasblar></a>
+    </li>
+      <li class="nav-item">
+        <a class="nav-link" href="">Bitiruvchilar></a>
+    </li>
+      <li class="nav-item">
+        <a class="nav-link" href="">Menyu></a>
+    </li>
+      <li class="nav-item">
+        <a class="nav-link" href="">Filiallar></a>
+    </li>
+    </ul>
+
+    <!-- 3 ta yangi element: search, dark/light, kirish -->
+    <div class="navbar-controls">
+
+      <div class="navbar-search">
+        <input type="text" id="searchInput" placeholder="Qidirish...">
+        <button class="search-icon-btn" id="searchToggleBtn">
+          <span class="material-icons">search</span>
+        </button>
+      </div>
+
+      <button class="theme-toggle" id="themeToggle">
+        <span class="material-icons" id="themeIcon">dark_mode</span>
+        <span id="themeLabel">Dark</span>
+      </button>
+
+      <a href="#" class="btn-kirish">Kirish</a>
+
+    </div>
+    
+  </div>
+</div>
+ <img class="robot" src="./4 копия.png" alt="">
+
+</nav>
+        </div>
+
+    <div class="container">
+        
+            
+        <div class="row">
+            <a href="" style="text-decoration: none;">
+               
+            </a>
+        
+    </div>
+    <script src="db.js"></script>
+    <script src="js.js"></script>
+
+    <script>
+        // Search toggle
+        const searchInput = document.getElementById('searchInput');
+        const searchToggleBtn = document.getElementById('searchToggleBtn');
+
+        searchToggleBtn.addEventListener('click', () => {
+            searchInput.classList.toggle('open');
+            if (searchInput.classList.contains('open')) searchInput.focus();
+        });
+
+        document.addEventListener('click', (e) => {
+            if (!e.target.closest('.navbar-search')) {
+                searchInput.classList.remove('open');
+            }
+        });
+
+        // Dark / Light mode
+        const html = document.documentElement;
+        const themeToggle = document.getElementById('themeToggle');
+        const themeIcon = document.getElementById('themeIcon');
+        const themeLabel = document.getElementById('themeLabel');
+
+        const saved = localStorage.getItem('theme') || 'light';
+        html.setAttribute('data-theme', saved);
+        updateBtn(saved);
+
+        themeToggle.addEventListener('click', () => {
+            const next = html.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
+            html.setAttribute('data-theme', next);
+            localStorage.setItem('theme', next);
+            updateBtn(next);
+        });
+
+        function updateBtn(theme) {
+            if (theme === 'dark') {
+                themeIcon.textContent = 'light_mode';
+                themeLabel.textContent = 'Light';
+            } else {
+                themeIcon.textContent = 'dark_mode';
+                themeLabel.textContent = 'Dark';
+            }
+        }
+    </script>
+</body>
+
+</html>
